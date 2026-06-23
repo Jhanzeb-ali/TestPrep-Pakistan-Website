@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About – TestPrep Pakistan</title>
+  <meta name="description" content="Meet Jhanzeb, the 19-year-old founder of TestPrep Pakistan and VelaCore — building tech solutions for Pakistani students.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+  /* FOUNDER SECTION */
+  .founder-section{padding:88px 0;}
+  .founder-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:72px;align-items:start;}
+  .founder-photo-wrap{position:relative;}
+  .founder-photo-wrap img{width:100%;max-width:360px;border-radius:28px;box-shadow:var(--shadow-lg);}
+  .founder-photo-wrap::after{content:'';position:absolute;inset:-12px;border-radius:36px;border:2px solid var(--emerald-500);z-index:-1;opacity:.4;}
+  .founder-badge{display:inline-flex;align-items:center;gap:8px;background:var(--emerald-600);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:20px;}
+  .founder-name{font-family:'Sora',sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;color:var(--navy-900);line-height:1.1;margin-bottom:8px;}
+  .founder-title{font-size:16px;color:var(--emerald-600);font-weight:600;margin-bottom:28px;}
+  .founder-bio p{font-size:16px;color:var(--slate-600);line-height:1.75;margin-bottom:18px;}
+  .founder-tags{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;}
+  .f-tag{display:inline-flex;align-items:center;gap:6px;background:var(--mist-100);border:1px solid var(--border);border-radius:50px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--navy-800);}
+  .founder-quote{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));border-radius:var(--radius-lg);padding:32px 36px;margin-top:32px;position:relative;overflow:hidden;}
+  .founder-quote::before{content:'"';position:absolute;top:-10px;left:16px;font-size:120px;font-family:'Sora',sans-serif;font-weight:800;color:rgba(255,255,255,.05);line-height:1;}
+  .founder-quote p{font-family:'Sora',sans-serif;font-size:18px;font-weight:600;color:#fff;line-height:1.6;position:relative;z-index:1;}
+  .founder-quote cite{display:block;margin-top:12px;font-size:13px;color:var(--emerald-400);font-style:normal;font-weight:600;position:relative;z-index:1;}
+
+  /* VELACORE SECTION */
+  .velacore-section{background:var(--navy-950);padding:80px 0;}
+  .velacore-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .velacore-logo-wrap{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+  .velacore-logo-wrap img{width:56px;height:56px;}
+  .velacore-logo-wrap strong{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;}
+  .velacore-logo-wrap span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-400);letter-spacing:.1em;text-transform:uppercase;}
+  .velacore-section p{font-size:16px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:16px;}
+  .jblab-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:24px 28px;}
+  .jblab-card h4{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+  .jblab-card p{font-size:14px;color:rgba(255,255,255,.5);margin:0;}
+
+  /* STATS */
+  .stats-row{display:flex;gap:40px;flex-wrap:wrap;margin-top:32px;}
+  .stat-item strong{display:block;font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--emerald-400);}
+  .stat-item span{font-size:13px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;}
+
+  @media(max-width:860px){
+    .founder-grid{grid-template-columns:1fr;gap:40px;}
+    .founder-photo-wrap img{max-width:280px;margin:0 auto;}
+    .velacore-grid{grid-template-columns:1fr;}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="siteHeader" class="scrolled">
+  <div class="container">
+    <nav class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <span class="brand-text"><strong>TestPrep Pakistan</strong><span>by VelaCore</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="exams.html">Exams</a>
+        <a href="features.html">Features</a>
+        <a href="about.html" style="color:var(--emerald-600);">About</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-primary">
+          <svg class="gplay-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+          Download App
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="container">
+    <p class="eyebrow">The Story Behind the App</p>
+    <h1>Built by a <span class="accent">Student,</span><br>For Students</h1>
+    <p>A 19-year-old developer from Sindh who decided Pakistan's students deserved better exam preparation tools.</p>
+  </div>
+</div>
+
+<!-- ═══ FOUNDER ═══ -->
+<section class="founder-section">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-photo-wrap reveal">
+        <img src="assets/founder-photo.jpg" alt="Jhanzeb – Founder, TestPrep Pakistan">
+      </div>
+      <div class="reveal">
+        <div class="founder-badge">👨‍💻 Founder &amp; Developer</div>
+        <h1 class="founder-name">Jhanzeb</h1>
+        <p class="founder-title">Founder of VelaCore &amp; TestPrep Pakistan · Law Student · Developer</p>
+
+        <div class="founder-bio">
+          <p>Jhanzeb is a 19-year-old developer and entrepreneur from Tando Ghulam Ali, Sindh, Pakistan. Currently pursuing his law studies, he understands first-hand the challenges Pakistani students face when preparing for competitive exams — scattered resources, poor organization, and a lack of accessible, student-friendly tools.</p>
+          <p>Driven by this gap, he built TestPrep Pakistan from the ground up — a free, organized, and powerful exam prep platform that brings Smart Notes, MCQs, Mock Tests, and Performance Analytics together in one place. The app covers LAT, Law GAT, MDCAT, Nursing, and Board Exams for students across all provinces.</p>
+          <p>Beyond TestPrep Pakistan, Jhanzeb is the founder of <strong>VelaCore</strong> — a growing tech ecosystem aimed at building practical digital solutions for Pakistani users. His work is driven by one belief: that quality educational technology should be free and accessible to every student, regardless of where they come from.</p>
+        </div>
+
+        <div class="founder-tags">
+          <span class="f-tag">📍 Tando Ghulam Ali, Sindh</span>
+          <span class="f-tag">👨‍⚖️ Law Student</span>
+          <span class="f-tag">💻 Developer</span>
+          <span class="f-tag">🏢 VelaCore Founder</span>
+          <span class="f-tag">🎂 19 Years Old</span>
+        </div>
+
+        <div class="founder-quote">
+          <p>I built this app because I wanted every student in Pakistan — no matter where they're from — to have access to the same quality of exam preparation.</p>
+          <cite>— Jhanzeb, Founder of TestPrep Pakistan</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VELACORE ═══ -->
+<section class="velacore-section bubble-field">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="velacore-grid">
+      <div class="reveal">
+        <div class="velacore-logo-wrap">
+          <img src="assets/logo-velacore.png" alt="VelaCore">
+          <div>
+            <strong>VelaCore</strong><br>
+            <span>Tech Ecosystem</span>
+          </div>
+        </div>
+        <p>VelaCore is the parent organization behind TestPrep Pakistan. Founded by Jhanzeb, VelaCore is building a growing ecosystem of practical digital products for Pakistani users — starting with education.</p>
+        <p>TestPrep Pakistan is VelaCore's flagship product, with more tools and platforms planned for the future.</p>
+        <div class="stats-row">
+          <div class="stat-item"><strong>1</strong><span>Flagship Product</span></div>
+          <div class="stat-item"><strong>5+</strong><span>Exam Tracks</span></div>
+          <div class="stat-item"><strong>🇵🇰</strong><span>Made in Pakistan</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="jblab-card">
+          <h4>⚙️ JB Digital Lab</h4>
+          <p>The development arm of VelaCore. Responsible for the design, development, and maintenance of TestPrep Pakistan and future VelaCore products.</p>
+        </div>
+        <div class="jblab-card" style="margin-top:16px;">
+          <h4>🎓 Mission</h4>
+          <p>To make quality educational technology free, accessible, and effective for every student across Pakistan — from Karachi to Peshawar, from Quetta to Lahore.</p>
+        </div>
+        <div class="jblab-card" style="margin-top:16px;">
+          <h4>📱 Current Product</h4>
+          <p>TestPrep Pakistan — free on Google Play. Covering LAT, Law GAT, MDCAT, Nursing, and Board Exams for all major provincial boards.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOWNLOAD CTA ═══ -->
+<section class="cta-banner bubble-field">
+  <div class="container" style="position:relative;z-index:1;">
+    <h2>Try the App Jhanzeb Built</h2>
+    <p>Free on Google Play. No subscriptions. No paywalls. Just organized exam preparation.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-white">
+      <svg class="gplay-icon" viewBox="0 0 24 24" fill="#16B978"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+      Download on Google Play
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <strong>TestPrep Pakistan</strong>
+        <p>Pakistan's most organized exam prep platform. Prepare smarter for LAT, Law GAT, MDCAT, Nursing &amp; Board Exams.</p>
+        <div class="footer-powered">
+          <img src="assets/logo-velacore.png" alt="VelaCore">
+          <span>Powered by <strong>VelaCore</strong></span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="exams.html">Exam Categories</a>
+        <a href="features.html">App Features</a>
+        <a href="about.html">About</a>
+        <a href="index.html#reviews">Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.tiktok.com/@testprep.pakistan?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://whatsapp.com/channel/0029Vb8XzFxGE56jsPB5w01H" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/profile.php?id=61590947344378" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/testprep_pakistan?igsh=MTB4MmVscGdrbXF5cg==" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:TestPrepPakistan@gmail.com">Email Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="license.html">License Agreement</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> TestPrep Pakistan. All rights reserved.</p>
+      <span class="built">Built by JB Digital Lab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('siteHeader');
+  window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
+  document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

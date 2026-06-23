@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam Categories – TestPrep Pakistan</title>
+  <meta name="description" content="Prepare for LAT, Law GAT, MDCAT, Nursing, and Board Exams (Punjab, Sindh, KPK, Balochistan). All in one app.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .exams-main{padding:80px 0;}
+  .exam-detail-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:40px 40px 36px;margin-bottom:32px;transition:box-shadow .25s;}
+  .exam-detail-card:hover{box-shadow:var(--shadow-md);}
+  .exam-detail-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:24px;}
+  .exam-big-icon{font-size:48px;flex-shrink:0;line-height:1;}
+  .exam-detail-header h2{font-family:'Sora',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy-900);margin-bottom:6px;}
+  .exam-detail-header .short{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald-600);font-family:'JetBrains Mono',monospace;}
+  .exam-detail-body p{font-size:15.5px;color:var(--slate-600);line-height:1.75;margin-bottom:18px;}
+  .exam-subjects{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+  .subject-chip{background:var(--mist-100);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--navy-800);}
+  .board-section{background:linear-gradient(135deg,var(--mist-50),var(--mist-100));border:1.5px solid var(--emerald-500);border-radius:var(--radius-lg);padding:28px 32px;}
+  .board-section h3{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--navy-900);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .boards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .board-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 20px;transition:all .2s;}
+  .board-card:hover{border-color:var(--emerald-500);transform:translateY(-2px);}
+  .board-card h4{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--navy-900);margin-bottom:4px;}
+  .board-card p{font-size:13px;color:var(--slate-500);}
+  .board-card .board-icon{font-size:24px;margin-bottom:8px;}
+  @media(max-width:600px){.boards-grid{grid-template-columns:1fr;} .exam-detail-card{padding:24px;} .exam-detail-header{flex-direction:column;gap:12px;}}
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="siteHeader" class="scrolled">
+  <div class="container">
+    <nav class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <span class="brand-text"><strong>TestPrep Pakistan</strong><span>by VelaCore</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="exams.html" style="color:var(--emerald-600);">Exams</a>
+        <a href="features.html">Features</a>
+        <a href="about.html">About</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-primary">
+          <svg class="gplay-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+          Download App
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Exam Categories</p>
+    <h1>Every Major Exam.<br><span class="accent">One App.</span></h1>
+    <p>Complete preparation for Pakistan's most competitive entry tests and board exams — all free on Google Play.</p>
+  </div>
+</div>
+
+<!-- ═══ EXAM DETAIL ═══ -->
+<section class="exams-main">
+  <div class="container">
+
+    <!-- LAT -->
+    <div class="exam-detail-card reveal">
+      <div class="exam-detail-header">
+        <div class="exam-big-icon">⚖️</div>
+        <div>
+          <div class="short">LAT</div>
+          <h2>Law Admission Test</h2>
+        </div>
+      </div>
+      <div class="exam-detail-body">
+        <p>The Law Admission Test (LAT) is a mandatory entry exam for students seeking admission to LLB programs at law colleges across Pakistan. TestPrep Pakistan provides a comprehensive topic-wise MCQ bank, Smart Notes, and timed mock tests designed to help you score high on the LAT.</p>
+        <p><strong>Subjects Covered:</strong></p>
+        <div class="exam-subjects">
+          <span class="subject-chip">English</span>
+          <span class="subject-chip">Urdu</span>
+          <span class="subject-chip">General Knowledge</span>
+          <span class="subject-chip">Islamic Studies</span>
+          <span class="subject-chip">Pakistan Studies</span>
+          <span class="subject-chip">Logical Reasoning</span>
+        </div>
+        <p>Practice with hundreds of MCQs organized by topic, review your weak areas through Analytics, and bookmark tricky questions for last-minute revision.</p>
+      </div>
+    </div>
+
+    <!-- LAW GAT -->
+    <div class="exam-detail-card reveal">
+      <div class="exam-detail-header">
+        <div class="exam-big-icon">📜</div>
+        <div>
+          <div class="short">Law GAT</div>
+          <h2>Graduate Assessment Test — Law</h2>
+        </div>
+      </div>
+      <div class="exam-detail-body">
+        <p>The Law GAT (Graduate Assessment Test) is required for LLM admissions and is administered by the Higher Education Commission (HEC) of Pakistan. It tests advanced legal knowledge, analytical ability, and critical thinking.</p>
+        <p><strong>Subjects Covered:</strong></p>
+        <div class="exam-subjects">
+          <span class="subject-chip">Constitutional Law</span>
+          <span class="subject-chip">Contract Law</span>
+          <span class="subject-chip">Criminal Law</span>
+          <span class="subject-chip">Legal Reasoning</span>
+          <span class="subject-chip">Analytical Thinking</span>
+          <span class="subject-chip">English Comprehension</span>
+        </div>
+        <p>TestPrep Pakistan covers Law GAT with detailed topic-wise MCQs, full mock tests, and performance tracking so you can see exactly how ready you are before exam day.</p>
+      </div>
+    </div>
+
+    <!-- MDCAT -->
+    <div class="exam-detail-card reveal">
+      <div class="exam-detail-header">
+        <div class="exam-big-icon">🏥</div>
+        <div>
+          <div class="short">MDCAT</div>
+          <h2>Medical &amp; Dental College Admission Test</h2>
+        </div>
+      </div>
+      <div class="exam-detail-body">
+        <p>MDCAT is one of Pakistan's most competitive entry tests for admission to MBBS and BDS programs. Thousands of students compete every year for limited seats at public and private medical colleges. A strong MDCAT score requires consistent practice and thorough subject mastery.</p>
+        <p><strong>Subjects Covered:</strong></p>
+        <div class="exam-subjects">
+          <span class="subject-chip">Biology</span>
+          <span class="subject-chip">Chemistry</span>
+          <span class="subject-chip">Physics</span>
+          <span class="subject-chip">English</span>
+          <span class="subject-chip">Logical Reasoning</span>
+        </div>
+        <p>Our MDCAT preparation section includes chapter-wise MCQs, Smart Notes for quick revision, and full-length timed mock tests modeled after the actual exam pattern.</p>
+      </div>
+    </div>
+
+    <!-- NURSING -->
+    <div class="exam-detail-card reveal">
+      <div class="exam-detail-header">
+        <div class="exam-big-icon">💉</div>
+        <div>
+          <div class="short">Nursing</div>
+          <h2>Nursing Entry Test</h2>
+        </div>
+      </div>
+      <div class="exam-detail-body">
+        <p>The Nursing entry test is required for admission to BSc Nursing and post-RN programs at nursing schools across Pakistan. TestPrep Pakistan provides organized preparation material to help you ace the test on your first attempt.</p>
+        <p><strong>Subjects Covered:</strong></p>
+        <div class="exam-subjects">
+          <span class="subject-chip">Biology</span>
+          <span class="subject-chip">Chemistry</span>
+          <span class="subject-chip">English</span>
+          <span class="subject-chip">General Science</span>
+          <span class="subject-chip">General Knowledge</span>
+          <span class="subject-chip">Islamic Studies</span>
+        </div>
+        <p>Topic-wise MCQs, quick revision notes, and mock tests designed specifically for nursing exam patterns make preparation fast and effective.</p>
+      </div>
+    </div>
+
+    <!-- BOARD EXAMS -->
+    <div class="exam-detail-card reveal">
+      <div class="exam-detail-header">
+        <div class="exam-big-icon">🎓</div>
+        <div>
+          <div class="short">Board Exams</div>
+          <h2>Matric &amp; Intermediate Board Exams</h2>
+        </div>
+      </div>
+      <div class="exam-detail-body">
+        <p>TestPrep Pakistan covers board exams for students preparing for Matric (SSC) and Intermediate (HSSC) across Pakistan's major provincial boards. Whether you're studying in Punjab, Sindh, KPK, or Balochistan — your board exam preparation is fully covered.</p>
+
+        <div class="board-section">
+          <h3>🗺️ Boards Covered</h3>
+          <div class="boards-grid">
+            <div class="board-card">
+              <div class="board-icon">🌿</div>
+              <h4>Punjab Board</h4>
+              <p>BISE Lahore, Gujranwala, Faisalabad, Rawalpindi, Multan, Sargodha, Bahawalpur, Sahiwal, DG Khan — all Punjab boards covered.</p>
+            </div>
+            <div class="board-card">
+              <div class="board-icon">🌊</div>
+              <h4>Sindh Board</h4>
+              <p>BISE Karachi, Hyderabad, Sukkur, Mirpurkhas, Larkana — Sindh board curriculum for Matric &amp; Intermediate.</p>
+            </div>
+            <div class="board-card">
+              <div class="board-icon">🏔️</div>
+              <h4>KPK Board</h4>
+              <p>BISE Peshawar, Mardan, Swat, Abbottabad, Malakand, Bannu, Kohat, DI Khan — KPK board preparation.</p>
+            </div>
+            <div class="board-card">
+              <div class="board-icon">🏜️</div>
+              <h4>Balochistan Board</h4>
+              <p>BISE Quetta and other Balochistan boards — comprehensive MCQ and notes coverage for Matric &amp; Intermediate.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:20px;"><strong>Subjects Available:</strong></p>
+        <div class="exam-subjects">
+          <span class="subject-chip">Mathematics</span>
+          <span class="subject-chip">Physics</span>
+          <span class="subject-chip">Chemistry</span>
+          <span class="subject-chip">Biology</span>
+          <span class="subject-chip">English</span>
+          <span class="subject-chip">Urdu</span>
+          <span class="subject-chip">Islamic Studies</span>
+          <span class="subject-chip">Pakistan Studies</span>
+          <span class="subject-chip">Computer Science</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ DOWNLOAD BANNER ═══ -->
+<section class="cta-banner bubble-field">
+  <div class="container" style="position:relative;z-index:1;">
+    <h2>All These Exams. One Free App.</h2>
+    <p>Download TestPrep Pakistan on Google Play and start preparing today — completely free.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-white">
+      <svg class="gplay-icon" viewBox="0 0 24 24" fill="#16B978"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+      Download on Google Play
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <strong>TestPrep Pakistan</strong>
+        <p>Pakistan's most organized exam prep platform.</p>
+        <div class="footer-powered">
+          <img src="assets/logo-velacore.png" alt="VelaCore">
+          <span>Powered by <strong>VelaCore</strong></span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="exams.html">Exam Categories</a>
+        <a href="features.html">App Features</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.tiktok.com/@testprep.pakistan?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://whatsapp.com/channel/0029Vb8XzFxGE56jsPB5w01H" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/profile.php?id=61590947344378" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/testprep_pakistan?igsh=MTB4MmVscGdrbXF5cg==" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="license.html">License Agreement</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> TestPrep Pakistan. All rights reserved.</p>
+      <span class="built">Built by JB Digital Lab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('siteHeader');
+  window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
+  document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

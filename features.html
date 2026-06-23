@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>App Features – TestPrep Pakistan</title>
+  <meta name="description" content="Smart Notes, Topic-wise MCQs, Mock Tests, Performance Analytics, Bookmarks, and Test History — all free in TestPrep Pakistan.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .features-main{padding:88px 0;}
+  .feat-big-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:40px;transition:box-shadow .25s;}
+  .feat-big-card:hover{box-shadow:var(--shadow-md);}
+  .feat-big-card:nth-child(even){direction:rtl;}
+  .feat-big-card:nth-child(even)>*{direction:ltr;}
+  .feat-big-icon-wrap{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;max-width:300px;border-radius:28px;background:linear-gradient(135deg,var(--mist-100),var(--mist-200));font-size:80px;margin:0 auto;}
+  .feat-big-card .eyebrow{margin-bottom:10px;}
+  .feat-big-card h2{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--navy-900);margin-bottom:16px;}
+  .feat-big-card p{font-size:15.5px;color:var(--slate-600);line-height:1.75;margin-bottom:14px;}
+  .feat-bullets{list-style:none;margin-top:16px;}
+  .feat-bullets li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--slate-600);margin-bottom:10px;}
+  .feat-bullets li::before{content:'✓';color:var(--emerald-600);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+  /* SCREENSHOT BESIDE FEATURE */
+  .feat-screen-wrap{display:flex;justify-content:center;}
+  .feat-screen-wrap img{width:200px;border-radius:24px;box-shadow:0 20px 48px rgba(10,27,64,.18);}
+
+  /* WHY SECTION */
+  .why-section{background:var(--mist-50);padding:88px 0;}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .why-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;gap:16px;align-items:flex-start;transition:all .2s;}
+  .why-card:hover{border-color:var(--emerald-400);box-shadow:var(--shadow-sm);}
+  .why-check{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-600),var(--emerald-500));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;}
+  .why-card h4{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--navy-900);margin-bottom:6px;}
+  .why-card p{font-size:14px;color:var(--slate-500);line-height:1.6;}
+
+  @media(max-width:860px){
+    .feat-big-card{grid-template-columns:1fr;padding:28px;direction:ltr;}
+    .feat-big-card:nth-child(even){direction:ltr;}
+    .feat-big-icon-wrap{max-width:160px;font-size:56px;}
+    .why-grid{grid-template-columns:1fr;}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="siteHeader" class="scrolled">
+  <div class="container">
+    <nav class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <span class="brand-text"><strong>TestPrep Pakistan</strong><span>by VelaCore</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="exams.html">Exams</a>
+        <a href="features.html" style="color:var(--emerald-600);">Features</a>
+        <a href="about.html">About</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-primary">
+          <svg class="gplay-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+          Download App
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="container">
+    <p class="eyebrow">App Features</p>
+    <h1>Six Tools.<br><span class="accent">One Mission.</span></h1>
+    <p>Every feature in TestPrep Pakistan is designed with one goal: making your exam preparation faster, smarter, and more effective.</p>
+  </div>
+</div>
+
+<!-- ═══ FEATURE DEEP DIVES ═══ -->
+<section class="features-main">
+  <div class="container">
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 01</p>
+        <h2>📚 Smart Notes</h2>
+        <p>Forget scattered textbooks and messy handwritten notes. TestPrep Pakistan organizes all your study material into clean, topic-wise Smart Notes that are easy to read, quick to navigate, and built for revision.</p>
+        <p>Whether you're studying for LAT, MDCAT, or a Board Exam, Smart Notes give you the core concepts you need — nothing more, nothing less.</p>
+        <ul class="feat-bullets">
+          <li>Organized by exam, subject, and topic</li>
+          <li>Clear, concise language — no filler content</li>
+          <li>Works offline after first load</li>
+          <li>Covers all major exam syllabi</li>
+        </ul>
+      </div>
+      <div class="feat-big-icon-wrap">📚</div>
+    </div>
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 02</p>
+        <h2>📝 Topic-wise MCQs</h2>
+        <p>Practice makes perfect — but only if you're practicing the right things. Our MCQ bank is organized topic-by-topic so you can target your weak areas instead of doing random questions that waste your time.</p>
+        <p>Each question comes with an explanation so you understand why the correct answer is right, not just that it is.</p>
+        <ul class="feat-bullets">
+          <li>Thousands of MCQs sorted by topic</li>
+          <li>Explanations for every answer</li>
+          <li>Track which topics you've completed</li>
+          <li>Covers all subjects for every exam track</li>
+        </ul>
+      </div>
+      <div class="feat-screen-wrap">
+        <img src="assets/screenshot-home.webp" alt="Topic-wise MCQs">
+      </div>
+    </div>
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 03</p>
+        <h2>🎯 Mock Tests</h2>
+        <p>The best way to prepare for an exam is to practice under real exam conditions. TestPrep Pakistan's Mock Tests are timed, full-length tests that simulate what the actual exam feels like — so exam day holds no surprises.</p>
+        <ul class="feat-bullets">
+          <li>Full-length timed exams</li>
+          <li>Automatic scoring and results</li>
+          <li>Performance breakdown per topic</li>
+          <li>Review your answers after submission</li>
+        </ul>
+      </div>
+      <div class="feat-big-icon-wrap">🎯</div>
+    </div>
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 04</p>
+        <h2>📊 Performance Analytics</h2>
+        <p>You can't improve what you don't measure. Performance Analytics gives you a detailed breakdown of how you're doing — which subjects are strong, which ones need work, and how your scores are trending over time.</p>
+        <ul class="feat-bullets">
+          <li>Visual score charts and trend lines</li>
+          <li>Subject-wise performance breakdown</li>
+          <li>See weak topics at a glance</li>
+          <li>Track improvement over time</li>
+        </ul>
+      </div>
+      <div class="feat-screen-wrap">
+        <img src="assets/screenshot-analytics.webp" alt="Performance Analytics">
+      </div>
+    </div>
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 05</p>
+        <h2>🔖 Bookmark Questions</h2>
+        <p>Came across a question you want to revisit? Just bookmark it. Every bookmarked question is saved in one place so you can build your own personal revision list as you go — no separate notebook required.</p>
+        <ul class="feat-bullets">
+          <li>Save questions with a single tap</li>
+          <li>Access all bookmarks in one screen</li>
+          <li>Perfect for last-minute revision</li>
+          <li>Synced with your account</li>
+        </ul>
+      </div>
+      <div class="feat-screen-wrap">
+        <img src="assets/screenshot-bookmarks.webp" alt="Bookmarks">
+      </div>
+    </div>
+
+    <div class="feat-big-card reveal">
+      <div>
+        <p class="eyebrow">Feature 06</p>
+        <h2>📈 Test History</h2>
+        <p>Every test you've ever taken is stored in your Test History. Look back at old attempts, see how your scores have changed, and use your history to plan what to focus on next.</p>
+        <ul class="feat-bullets">
+          <li>Complete record of all past tests</li>
+          <li>Date, score, and duration for each attempt</li>
+          <li>Spot score improvements over time</li>
+          <li>Review past answers from history</li>
+        </ul>
+      </div>
+      <div class="feat-screen-wrap">
+        <img src="assets/screenshot-history.webp" alt="Test History">
+      </div>
+    </div>
+
+    <!-- BONUS: Light & Dark Mode -->
+    <div class="feat-big-card reveal" style="background:var(--navy-900);border-color:var(--navy-700);">
+      <div>
+        <p class="eyebrow" style="color:var(--emerald-400);">Bonus Feature</p>
+        <h2 style="color:#fff;">🌙 Light &amp; Dark Mode</h2>
+        <p style="color:rgba(255,255,255,.65);">Study at any time of day or night with full Light and Dark Mode support. Your eyes will thank you during those late-night study sessions before exam day.</p>
+        <ul class="feat-bullets" style="color:rgba(255,255,255,.65);">
+          <li>Switch between modes anytime</li>
+          <li>True dark theme — easy on the eyes</li>
+          <li>Your preference is remembered</li>
+        </ul>
+      </div>
+      <div class="feat-screen-wrap">
+        <img src="assets/screenshot-theme.webp" alt="Light & Dark Mode">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Why TestPrep Pakistan</p>
+      <h2>Built Different. Built for You.</h2>
+    </div>
+    <div class="why-grid stagger">
+      <div class="why-card reveal">
+        <div class="why-check">🎓</div>
+        <div><h4>Student-Focused Design</h4><p>Every feature is designed around how students actually study — not how textbooks think they should.</p></div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-check">📂</div>
+        <div><h4>Fully Organized</h4><p>No more scattered material. Everything sorted by exam, subject, and topic — exactly where you expect it.</p></div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-check">💯</div>
+        <div><h4>Practice-Based Learning</h4><p>MCQs, mock tests, and bookmarks built into every study session to reinforce what you learn.</p></div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-check">📱</div>
+        <div><h4>Modern & Fast</h4><p>Clean UI, fast performance, offline access, and full Light/Dark mode support on all Android devices.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOWNLOAD BANNER ═══ -->
+<section class="cta-banner bubble-field">
+  <div class="container" style="position:relative;z-index:1;">
+    <h2>All Six Features. Completely Free.</h2>
+    <p>Download TestPrep Pakistan on Google Play and start your smarter study journey today.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-white">
+      <svg class="gplay-icon" viewBox="0 0 24 24" fill="#16B978"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
+      Download on Google Play
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
+        <strong>TestPrep Pakistan</strong>
+        <p>Pakistan's most organized exam prep platform.</p>
+        <div class="footer-powered">
+          <img src="assets/logo-velacore.png" alt="VelaCore">
+          <span>Powered by <strong>VelaCore</strong></span>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="exams.html">Exam Categories</a><a href="features.html">App Features</a><a href="about.html">About</a></div>
+      <div class="footer-col"><h4>Connect</h4><a href="https://www.tiktok.com/@testprep.pakistan?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">TikTok</a><a href="https://whatsapp.com/channel/0029Vb8XzFxGE56jsPB5w01H" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61590947344378" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/testprep_pakistan?igsh=MTB4MmVscGdrbXF5cg==" target="_blank" rel="noopener">Instagram</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="license.html">License Agreement</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> TestPrep Pakistan. All rights reserved.</p>
+      <span class="built">Built by JB Digital Lab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('siteHeader');
+  window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
+  document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
