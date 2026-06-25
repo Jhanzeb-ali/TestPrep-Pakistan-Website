@@ -14,138 +14,179 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-  /* ── HOME-SPECIFIC STYLES ── */
-
-  /* HERO */
+  /* ── HERO ── */
   .hero{min-height:100vh;background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-900) 45%,var(--navy-800) 80%,rgba(11,126,80,.3) 100%);display:flex;align-items:center;padding:100px 0 60px;position:relative;overflow:hidden;}
   .hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:22px 22px;pointer-events:none;}
   .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:6px 14px;margin-bottom:22px;}
-  .hero-badge span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;}
-  .hero-badge .dot{width:7px;height:7px;background:var(--emerald-400);border-radius:50%;}
-  .hero h1{font-family:'Sora',sans-serif;font-size:clamp(32px,5vw,58px);font-weight:800;color:#fff;line-height:1.08;margin-bottom:20px;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:6px 14px;margin-bottom:20px;}
+  .hero-badge span{font-size:12px;font-weight:600;color:rgba(255,255,255,.8);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;}
+  .hero-badge .dot{width:7px;height:7px;background:var(--emerald-400);border-radius:50%;flex-shrink:0;}
+  .hero h1{font-family:'Sora',sans-serif;font-size:clamp(30px,5vw,58px);font-weight:800;color:#fff;line-height:1.08;margin-bottom:18px;}
   .hero h1 .accent{background:linear-gradient(90deg,var(--emerald-400),var(--blue-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-  .hero-sub{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.65);max-width:460px;line-height:1.65;margin-bottom:36px;}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
-  .hero-facts{display:flex;gap:28px;flex-wrap:wrap;}
-  .hero-fact{text-align:center;}
-  .hero-fact strong{display:block;font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#fff;}
-  .hero-fact span{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;}
+  .hero-sub{font-size:clamp(14px,2vw,17px);color:rgba(255,255,255,.65);max-width:440px;line-height:1.65;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-facts{display:flex;gap:20px;flex-wrap:wrap;}
+  .hero-fact strong{display:block;font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:#fff;}
+  .hero-fact span{font-size:11.5px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;}
   .hero-visual{position:relative;display:flex;justify-content:center;}
   .hero-phone-wrap{position:relative;z-index:2;}
-  .hero-phone-wrap img{width:280px;border-radius:36px;box-shadow:0 40px 80px rgba(0,0,0,.5);}
-  .float-chip{position:absolute;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy-900);box-shadow:0 8px 24px rgba(0,0,0,.18);animation:chipFloat 3.5s ease-in-out infinite alternate;}
-  .float-chip .chip-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
-  .chip-a{top:10%;right:-30px;}
-  .chip-b{bottom:25%;right:-40px;animation-delay:.8s;}
-  .chip-c{bottom:10%;left:-20px;animation-delay:1.5s;}
+  .hero-phone-wrap img{width:260px;border-radius:32px;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+  .float-chip{position:absolute;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-radius:12px;padding:9px 13px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--navy-900);box-shadow:0 8px 24px rgba(0,0,0,.18);animation:chipFloat 3.5s ease-in-out infinite alternate;white-space:nowrap;}
+  .float-chip .chip-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+  .chip-a{top:10%;right:-20px;}
+  .chip-b{bottom:28%;right:-30px;animation-delay:.8s;}
+  .chip-c{bottom:10%;left:-10px;animation-delay:1.5s;}
   @keyframes chipFloat{from{transform:translateY(0);}to{transform:translateY(-8px);}}
-  .scroll-cue{margin-top:48px;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.35);font-size:13px;}
-  .scroll-cue::before{content:'';display:block;width:1px;height:32px;background:rgba(255,255,255,.2);}
-  @media(max-width:860px){
-    .hero{padding:120px 0 60px;}
-    .hero-grid{grid-template-columns:1fr;gap:40px;}
+
+  @media(max-width:900px){
+    .hero{padding:110px 0 56px;}
+    .hero-grid{grid-template-columns:1fr;gap:0;}
     .hero-visual{display:none;}
-    .hero h1{font-size:36px;}
+    .hero h1{font-size:clamp(28px,7vw,42px);}
+    .hero-sub{max-width:100%;}
+    .hero-facts{gap:24px;}
+  }
+  @media(max-width:480px){
+    .hero{padding:96px 0 48px;min-height:auto;}
+    .hero h1{font-size:30px;}
+    .hero-ctas{flex-direction:column;align-items:flex-start;gap:10px;}
+    .hero-ctas .btn-primary,.hero-ctas .btn-secondary{width:100%;justify-content:center;padding:13px 20px;}
+    .hero-facts{gap:16px;}
+    .hero-fact strong{font-size:18px;}
   }
 
-  /* ABOUT SNIPPET */
+  /* ── ABOUT SNAP ── */
   .about-snap{background:var(--mist-50);padding:80px 0;}
-  .about-snap-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
-  .about-snap-visual{position:relative;}
-  .about-ring{width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,var(--navy-800),var(--emerald-700));display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(10,27,64,.25);}
-  .about-ring img{width:220px;height:220px;object-fit:contain;}
-  .about-snap blockquote{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--navy-900);line-height:1.4;border-left:4px solid var(--emerald-500);padding-left:20px;margin-bottom:24px;}
-  .about-snap p{font-size:16px;color:var(--slate-500);line-height:1.7;margin-bottom:28px;}
-  .about-mini{display:flex;gap:24px;flex-wrap:wrap;}
-  .about-mini-item strong{display:block;font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--emerald-600);}
-  .about-mini-item span{font-size:13px;color:var(--slate-500);}
+  .about-snap-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:center;}
+  .about-snap-visual{display:flex;justify-content:center;}
+  .about-ring{width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,var(--navy-800),var(--emerald-700));display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(10,27,64,.25);}
+  .about-ring img{width:200px;height:200px;object-fit:contain;}
+  .about-snap blockquote{font-family:'Sora',sans-serif;font-size:clamp(16px,2.5vw,21px);font-weight:700;color:var(--navy-900);line-height:1.4;border-left:4px solid var(--emerald-500);padding-left:18px;margin-bottom:20px;}
+  .about-snap p{font-size:15px;color:var(--slate-500);line-height:1.7;margin-bottom:24px;}
+  .about-mini{display:flex;gap:20px;flex-wrap:wrap;}
+  .about-mini-item strong{display:block;font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--emerald-600);}
+  .about-mini-item span{font-size:12.5px;color:var(--slate-500);}
   @media(max-width:860px){
-    .about-snap-grid{grid-template-columns:1fr;gap:40px;}
-    .about-snap-visual{display:flex;justify-content:center;}
-    .about-ring{width:240px;height:240px;}
-    .about-ring img{width:160px;height:160px;}
+    .about-snap{padding:60px 0;}
+    .about-snap-grid{grid-template-columns:1fr;gap:36px;}
+    .about-ring{width:220px;height:220px;}
+    .about-ring img{width:150px;height:150px;}
+  }
+  @media(max-width:480px){
+    .about-snap{padding:48px 0;}
+    .about-ring{width:180px;height:180px;}
+    .about-ring img{width:120px;height:120px;}
+    .about-mini{gap:16px;}
+    .about-mini-item strong{font-size:20px;}
   }
 
-  /* EXAM CATEGORIES */
+  /* ── EXAM CATEGORIES ── */
   .exams-section{padding:88px 0;}
-  .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
-  .exam-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px 22px;transition:all .25s;cursor:pointer;}
+  .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+  .exam-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:24px 20px;transition:all .25s;cursor:pointer;}
   .exam-card:hover{border-color:var(--emerald-500);transform:translateY(-4px);box-shadow:var(--shadow-md);}
-  .exam-icon{font-size:32px;margin-bottom:14px;}
-  .exam-card h3{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--navy-900);margin-bottom:6px;}
-  .exam-card p{font-size:13.5px;color:var(--slate-500);line-height:1.5;}
+  .exam-icon{font-size:28px;margin-bottom:12px;}
+  .exam-card h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--navy-900);margin-bottom:6px;}
+  .exam-card p{font-size:13px;color:var(--slate-500);line-height:1.5;}
   .exam-card .board-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;}
-  .board-tag{font-size:11px;font-weight:600;background:var(--mist-100);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--slate-600);}
-  .exams-more{text-align:center;margin-top:40px;}
+  .board-tag{font-size:10.5px;font-weight:600;background:var(--mist-100);border:1px solid var(--border);border-radius:6px;padding:3px 7px;color:var(--slate-600);}
+  .exams-more{text-align:center;margin-top:36px;}
+  @media(max-width:600px){
+    .exams-section{padding:52px 0;}
+    .exam-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .exam-card{padding:18px 14px;}
+    .exam-icon{font-size:24px;margin-bottom:10px;}
+    .exam-card h3{font-size:14px;}
+  }
+  @media(max-width:360px){
+    .exam-grid{grid-template-columns:1fr;}
+  }
 
-  /* FEATURES */
+  /* ── FEATURES ── */
   .features-section{background:var(--mist-50);padding:88px 0;}
-  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-  .feat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;transition:all .25s;}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .feat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:24px 22px;transition:all .25s;}
   .feat-card:hover{border-color:var(--emerald-400);box-shadow:var(--shadow-md);}
-  .feat-icon{font-size:30px;margin-bottom:16px;}
-  .feat-card h3{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--navy-900);margin-bottom:8px;}
-  .feat-card p{font-size:14px;color:var(--slate-500);line-height:1.6;}
-  @media(max-width:860px){.feat-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:520px){.feat-grid{grid-template-columns:1fr;}}
+  .feat-icon{font-size:28px;margin-bottom:14px;}
+  .feat-card h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--navy-900);margin-bottom:8px;}
+  .feat-card p{font-size:13.5px;color:var(--slate-500);line-height:1.6;}
+  @media(max-width:860px){.features-section{padding:64px 0;}.feat-grid{grid-template-columns:repeat(2,1fr);gap:14px;}}
+  @media(max-width:520px){.features-section{padding:52px 0;}.feat-grid{grid-template-columns:1fr;gap:12px;}.feat-card{padding:20px 18px;}}
 
-  /* SCREENSHOTS */
+  /* ── HOW IT WORKS ── */
+  .how-section{padding:88px 0;}
+  .how-track{display:flex;gap:0;position:relative;justify-content:space-between;}
+  .how-track::before{content:'';position:absolute;top:36px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--emerald-500),var(--blue-400));z-index:0;}
+  .how-step{flex:1;text-align:center;position:relative;z-index:1;padding:0 6px;}
+  .how-num{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--emerald-600),var(--emerald-500));color:#fff;font-family:'Sora',sans-serif;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 6px 20px rgba(14,158,99,.4);}
+  .how-step h4{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--navy-900);margin-bottom:5px;}
+  .how-step p{font-size:12.5px;color:var(--slate-500);line-height:1.5;}
+  @media(max-width:860px){
+    .how-section{padding:64px 0;}
+    .how-track{flex-direction:column;gap:20px;}
+    .how-track::before{display:none;}
+    .how-step{display:flex;align-items:flex-start;gap:14px;text-align:left;padding:0;}
+    .how-num{flex-shrink:0;width:48px;height:48px;font-size:17px;margin:0;}
+    .how-step h4{font-size:15px;}
+    .how-step p{font-size:13.5px;}
+  }
+  @media(max-width:480px){
+    .how-section{padding:52px 0;}
+    .how-num{width:44px;height:44px;font-size:16px;}
+  }
+
+  /* ── SCREENSHOTS ── */
   .shots-section{background:var(--navy-950);padding:88px 0 0;}
   .shots-section .section-head h2{color:#fff;}
   .shots-section .section-head p{color:rgba(255,255,255,.5);}
   .shots-section .eyebrow{color:var(--emerald-400);}
-  .shots-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 24px 48px;margin-top:0;scrollbar-width:thin;scrollbar-color:var(--emerald-600) var(--navy-800);}
+  .shots-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 24px 48px;scrollbar-width:thin;scrollbar-color:var(--emerald-600) var(--navy-800);}
   .shots-rail::-webkit-scrollbar{height:4px;}
   .shots-rail::-webkit-scrollbar-track{background:var(--navy-800);border-radius:4px;}
   .shots-rail::-webkit-scrollbar-thumb{background:var(--emerald-600);border-radius:4px;}
-  .shot-item{flex:0 0 200px;scroll-snap-align:start;text-align:center;}
-  .shot-item img{width:200px;height:360px;object-fit:cover;border-radius:24px;box-shadow:0 20px 48px rgba(0,0,0,.4);}
-  .shot-caption{font-size:13px;color:rgba(255,255,255,.45);margin-top:12px;}
-
-  /* HOW IT WORKS */
-  .how-section{padding:88px 0;}
-  .how-track{display:flex;gap:0;position:relative;justify-content:space-between;}
-  .how-track::before{content:'';position:absolute;top:36px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--emerald-500),var(--blue-400));z-index:0;}
-  .how-step{flex:1;text-align:center;position:relative;z-index:1;padding:0 8px;}
-  .how-num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--emerald-600),var(--emerald-500));color:#fff;font-family:'Sora',sans-serif;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 6px 20px rgba(14,158,99,.4);}
-  .how-step h4{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--navy-900);margin-bottom:6px;}
-  .how-step p{font-size:13px;color:var(--slate-500);line-height:1.5;}
-  @media(max-width:860px){
-    .how-track{flex-direction:column;gap:24px;}
-    .how-track::before{display:none;}
-    .how-step{display:flex;align-items:flex-start;gap:16px;text-align:left;padding:0;}
-    .how-num{flex-shrink:0;width:52px;height:52px;font-size:18px;margin:0;}
+  .shot-item{flex:0 0 180px;scroll-snap-align:start;text-align:center;}
+  .shot-item img{width:180px;height:324px;object-fit:cover;border-radius:22px;box-shadow:0 20px 48px rgba(0,0,0,.4);}
+  .shot-caption{font-size:12px;color:rgba(255,255,255,.4);margin-top:10px;}
+  @media(max-width:480px){
+    .shots-section{padding:52px 0 0;}
+    .shots-rail{gap:12px;padding:0 16px 36px;}
+    .shot-item{flex:0 0 150px;}
+    .shot-item img{width:150px;height:270px;}
   }
 
-  /* REVIEWS */
+  /* ── REVIEWS ── */
   .reviews-section{background:var(--mist-50);padding:88px 0;}
-  .reviews-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-  .review-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px;transition:all .25s;text-decoration:none;display:block;}
+  .reviews-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .review-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 20px;transition:all .25s;text-decoration:none;display:block;}
   .review-card:hover{border-color:var(--emerald-400);transform:translateY(-3px);box-shadow:var(--shadow-md);}
-  .review-stars{color:#F5A623;font-size:15px;letter-spacing:2px;margin-bottom:10px;}
-  .review-text{font-size:14.5px;color:var(--slate-600);line-height:1.65;margin-bottom:16px;}
+  .review-stars{color:#F5A623;font-size:14px;letter-spacing:2px;margin-bottom:10px;}
+  .review-text{font-size:14px;color:var(--slate-600);line-height:1.65;margin-bottom:14px;}
   .review-meta{display:flex;align-items:center;gap:10px;}
-  .review-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--navy-800),var(--emerald-600));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
-  .review-meta-text strong{display:block;font-size:13.5px;font-weight:600;color:var(--navy-900);}
-  .review-meta-text span{font-size:12px;color:var(--slate-400);}
-  .review-play-badge{font-size:11px;font-weight:600;background:var(--mist-100);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--slate-500);margin-top:12px;display:inline-block;}
-  .reviews-note{text-align:center;margin-top:32px;font-size:13.5px;color:var(--slate-400);}
+  .review-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--navy-800),var(--emerald-600));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+  .review-meta-text strong{display:block;font-size:13px;font-weight:600;color:var(--navy-900);}
+  .review-meta-text span{font-size:11.5px;color:var(--slate-400);}
+  .review-play-badge{font-size:11px;font-weight:600;background:var(--mist-100);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--slate-500);margin-top:10px;display:inline-block;}
+  .reviews-note{text-align:center;margin-top:28px;font-size:13px;color:var(--slate-400);}
   .reviews-note a{color:var(--emerald-600);font-weight:600;}
-  @media(max-width:860px){.reviews-rail{grid-template-columns:1fr 1fr;}}
-  @media(max-width:520px){.reviews-rail{grid-template-columns:1fr;}}
+  @media(max-width:860px){.reviews-section{padding:64px 0;}.reviews-rail{grid-template-columns:1fr 1fr;gap:14px;}}
+  @media(max-width:520px){.reviews-section{padding:52px 0;}.reviews-rail{grid-template-columns:1fr;gap:12px;}}
 
-  /* CONTACT */
+  /* ── CONTACT ── */
   .contact-section{background:var(--navy-900);padding:88px 0;}
   .contact-section .eyebrow{color:var(--emerald-400);}
   .contact-section .section-head h2{color:#fff;}
   .contact-section .section-head p{color:rgba(255,255,255,.5);}
-  .social-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px;}
-  .social-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;transition:all .2s;}
+  .social-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px;}
+  .social-pill{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:600;transition:all .2s;}
   .social-pill:hover{background:var(--emerald-600);border-color:var(--emerald-600);color:#fff;transform:translateY(-2px);}
-  .social-pill svg{width:18px;height:18px;}
-  .contact-email{margin-top:28px;text-align:center;}
-  .contact-email a{color:var(--emerald-400);font-size:16px;font-weight:600;}
+  .social-pill svg{width:17px;height:17px;flex-shrink:0;}
+  .contact-email{margin-top:24px;text-align:center;}
+  .contact-email a{color:var(--emerald-400);font-size:15px;font-weight:600;}
+  @media(max-width:480px){
+    .contact-section{padding:52px 0;}
+    .social-pill{padding:10px 16px;font-size:13px;}
+    .social-row{gap:10px;}
+  }
   </style>
 </head>
 <body>
@@ -199,25 +240,16 @@
         </div>
         <div class="hero-facts">
           <div class="hero-fact"><strong>5</strong><span>Exam Tracks</span></div>
-          <div class="hero-fact"><strong>4+</strong><span>Boards Covered</span></div>
+          <div class="hero-fact"><strong>4+</strong><span>Boards</span></div>
           <div class="hero-fact"><strong>6</strong><span>Core Tools</span></div>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-phone-wrap">
-          <img src="assets/screenshot-home-hero.webp" alt="TestPrep Pakistan App Screenshot">
-          <div class="float-chip chip-a">
-            <div class="chip-icon" style="background:#EEF5FF;">🎯</div>
-            <span>Mock Tests</span>
-          </div>
-          <div class="float-chip chip-b">
-            <div class="chip-icon" style="background:#EDFAF4;">📊</div>
-            <span>Analytics</span>
-          </div>
-          <div class="float-chip chip-c">
-            <div class="chip-icon" style="background:#FFF8EE;">🔖</div>
-            <span>Bookmarks</span>
-          </div>
+          <img src="assets/screenshot-home-hero.webp" alt="TestPrep Pakistan App">
+          <div class="float-chip chip-a"><div class="chip-icon" style="background:#EEF5FF;">🎯</div><span>Mock Tests</span></div>
+          <div class="float-chip chip-b"><div class="chip-icon" style="background:#EDFAF4;">📊</div><span>Analytics</span></div>
+          <div class="float-chip chip-c"><div class="chip-icon" style="background:#FFF8EE;">🔖</div><span>Bookmarks</span></div>
         </div>
       </div>
     </div>
@@ -236,13 +268,13 @@
       <div>
         <p class="eyebrow">About the App</p>
         <blockquote>"Making exam preparation more organized, accessible and effective for students across Pakistan."</blockquote>
-        <p>TestPrep Pakistan is an educational mobile app built to help students prepare for Pakistan's most competitive exams. With Smart Notes, Topic-wise MCQs, Mock Tests, and real-time Performance Analytics — everything you need is in one place.</p>
+        <p>TestPrep Pakistan is a free educational mobile app built to help students prepare for Pakistan's most competitive exams — with Smart Notes, Topic-wise MCQs, Mock Tests, and Performance Analytics all in one place.</p>
         <div class="about-mini">
           <div class="about-mini-item"><strong>5</strong><span>Exam Categories</span></div>
           <div class="about-mini-item"><strong>4+</strong><span>Boards Covered</span></div>
-          <div class="about-mini-item"><strong>100%</strong><span>Free to Use</span></div>
+          <div class="about-mini-item"><strong>100%</strong><span>Free</span></div>
         </div>
-        <a href="about.html" class="btn-secondary" style="margin-top:28px;">Meet the Founder →</a>
+        <a href="about.html" class="btn-secondary" style="margin-top:24px;">Meet the Founder →</a>
       </div>
     </div>
   </div>
@@ -257,30 +289,14 @@
       <p>Comprehensive preparation for Pakistan's top competitive and academic exams.</p>
     </div>
     <div class="exam-grid stagger">
-      <div class="exam-card reveal">
-        <div class="exam-icon">⚖️</div>
-        <h3>LAT</h3>
-        <p>Law Admission Test — complete MCQ bank and topic-wise practice for aspiring law students.</p>
-      </div>
-      <div class="exam-card reveal">
-        <div class="exam-icon">📜</div>
-        <h3>Law GAT</h3>
-        <p>Graduate Assessment Test for Law — analytical reasoning, legal concepts, and comprehensive mock tests.</p>
-      </div>
-      <div class="exam-card reveal">
-        <div class="exam-icon">🏥</div>
-        <h3>MDCAT</h3>
-        <p>Medical & Dental College Admission Test — Biology, Chemistry, Physics, and English practice.</p>
-      </div>
-      <div class="exam-card reveal">
-        <div class="exam-icon">💉</div>
-        <h3>Nursing</h3>
-        <p>Entry test preparation for nursing programs with subject-wise MCQs and mock tests.</p>
-      </div>
+      <div class="exam-card reveal"><div class="exam-icon">⚖️</div><h3>LAT</h3><p>Law Admission Test — complete MCQ bank and topic-wise practice for aspiring law students.</p></div>
+      <div class="exam-card reveal"><div class="exam-icon">📜</div><h3>Law GAT</h3><p>Graduate Assessment Test for Law — analytical reasoning, legal concepts, and mock tests.</p></div>
+      <div class="exam-card reveal"><div class="exam-icon">🏥</div><h3>MDCAT</h3><p>Medical &amp; Dental College Admission Test — Biology, Chemistry, Physics, and English.</p></div>
+      <div class="exam-card reveal"><div class="exam-icon">💉</div><h3>Nursing</h3><p>Entry test preparation for nursing programs with subject-wise MCQs and mock tests.</p></div>
       <div class="exam-card reveal">
         <div class="exam-icon">🎓</div>
         <h3>Board Exams</h3>
-        <p>Punjab, Sindh, KPK &amp; Balochistan board exam preparation for Matric &amp; Intermediate students.</p>
+        <p>Matric &amp; Intermediate board exam preparation across all major Pakistani boards.</p>
         <div class="board-tags">
           <span class="board-tag">Punjab Board</span>
           <span class="board-tag">Sindh Board</span>
@@ -289,9 +305,7 @@
         </div>
       </div>
     </div>
-    <div class="exams-more">
-      <a href="exams.html" class="btn-secondary">View All Exam Details →</a>
-    </div>
+    <div class="exams-more"><a href="exams.html" class="btn-secondary">View All Exam Details →</a></div>
   </div>
 </section>
 
@@ -304,38 +318,14 @@
       <p>Six powerful tools built specifically for Pakistani students.</p>
     </div>
     <div class="feat-grid stagger">
-      <div class="feat-card reveal">
-        <div class="feat-icon">📚</div>
-        <h3>Smart Notes</h3>
-        <p>Organized, topic-wise notes that make revision fast and effective. No more scattered study material.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="feat-icon">📝</div>
-        <h3>Topic-wise MCQs</h3>
-        <p>Thousands of MCQs sorted by topic so you can focus on your weak areas and master every subject.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="feat-icon">🎯</div>
-        <h3>Mock Tests</h3>
-        <p>Full-length timed mock tests that simulate real exam conditions — built to reduce exam day anxiety.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="feat-icon">📊</div>
-        <h3>Performance Analytics</h3>
-        <p>Detailed score reports and visual analytics to track your growth and identify what needs more work.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="feat-icon">🔖</div>
-        <h3>Bookmark Questions</h3>
-        <p>Save tricky questions for later review with a single tap — never lose an important question again.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="feat-icon">📈</div>
-        <h3>Test History</h3>
-        <p>Full history of all your tests and attempts so you can see how far you've come and what to revise.</p>
-      </div>
+      <div class="feat-card reveal"><div class="feat-icon">📚</div><h3>Smart Notes</h3><p>Organized, topic-wise notes that make revision fast and effective. No more scattered material.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">📝</div><h3>Topic-wise MCQs</h3><p>Thousands of MCQs sorted by topic so you can focus on weak areas and master every subject.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🎯</div><h3>Mock Tests</h3><p>Full-length timed mock tests that simulate real exam conditions to reduce exam day anxiety.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">📊</div><h3>Performance Analytics</h3><p>Detailed score reports and visual analytics to track growth and identify weak areas.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🔖</div><h3>Bookmark Questions</h3><p>Save tricky questions for later review with a single tap — never lose an important question.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">📈</div><h3>Test History</h3><p>Full history of all your tests and attempts so you can track progress and plan revision.</p></div>
     </div>
-    <div style="text-align:center;margin-top:40px;">
+    <div style="text-align:center;margin-top:36px;">
       <a href="features.html" class="btn-secondary">See All Features →</a>
     </div>
   </div>
@@ -352,28 +342,23 @@
     <div class="how-track stagger">
       <div class="how-step reveal">
         <div class="how-num">1</div>
-        <h4>Select Your Exam</h4>
-        <p>Choose LAT, Law GAT, MDCAT, Nursing, or your Board.</p>
+        <div><h4>Select Your Exam</h4><p>Choose LAT, Law GAT, MDCAT, Nursing, or your Board.</p></div>
       </div>
       <div class="how-step reveal">
         <div class="how-num">2</div>
-        <h4>Pick a Subject</h4>
-        <p>Browse topic-wise chapters and select what to study.</p>
+        <div><h4>Pick a Subject</h4><p>Browse topic-wise chapters and select what to study.</p></div>
       </div>
       <div class="how-step reveal">
         <div class="how-num">3</div>
-        <h4>Read &amp; Practice</h4>
-        <p>Study Smart Notes then attempt Topic-wise MCQs.</p>
+        <div><h4>Read &amp; Practice</h4><p>Study Smart Notes then attempt Topic-wise MCQs.</p></div>
       </div>
       <div class="how-step reveal">
         <div class="how-num">4</div>
-        <h4>Take Mock Tests</h4>
-        <p>Simulate real exam pressure with full timed tests.</p>
+        <div><h4>Take Mock Tests</h4><p>Simulate real exam pressure with full timed tests.</p></div>
       </div>
       <div class="how-step reveal">
         <div class="how-num">5</div>
-        <h4>Track Progress</h4>
-        <p>Check Analytics to see your strengths and weak spots.</p>
+        <div><h4>Track Progress</h4><p>Check Analytics to see your strengths and weak spots.</p></div>
       </div>
     </div>
   </div>
@@ -401,9 +386,9 @@
 
 <!-- ═══ DOWNLOAD BANNER ═══ -->
 <section class="cta-banner bubble-field">
-  <div class="container" style="position:relative;z-index:1;">
+  <div class="container">
     <h2>Ready to Start Preparing?</h2>
-    <p>Join students across Pakistan who are already using TestPrep Pakistan to prepare smarter.</p>
+    <p>Join students across Pakistan preparing smarter with TestPrep Pakistan.</p>
     <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-white">
       <svg class="gplay-icon" viewBox="0 0 24 24" fill="#16B978"><path d="M3.18 1.51C2.46 1.91 2 2.68 2 3.56v16.88c0 .88.46 1.65 1.18 2.05l.11.06 9.45-9.45v-.22L3.29 3.45l-.11.06zm12.9 12.9l-3.15-3.15-9.45 9.45c.38.21.84.23 1.26.01l11.34-6.31zm1.31-5.28L14.25 6.7 3.3 .51C2.87.29 2.4.31 2.03.52l9.97 9.97 3.15-3.15.24.19-.1-.4zm.58 1.04l-1.34.75.24.24 1.1-.61c.58-.32.58-1.26 0-1.58l-1.1-.62-.24.24 1.34.75c.19.11.19.72 0 .83z"/></svg>
       Download on Google Play
@@ -417,80 +402,47 @@
     <div class="section-head">
       <p class="eyebrow">Student Reviews</p>
       <h2>What Students Are Saying</h2>
-      <p>Real reviews from Google Play — click any card to view it on the Play Store.</p>
+      <p>Real reviews from Google Play — click any card to view on Play Store.</p>
     </div>
     <div class="reviews-rail stagger">
-
-      <!-- REVIEW 1 — Replace with real Play Store review text -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">This app is very helpful for students. The content was very knowledgeable and verified.</p>
-        <div class="review-meta">
-          <div class="review-avatar">S</div>
-          <div class="review-meta-text"><strong>Shahzeb ali</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">A</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
-      <!-- REVIEW 2 -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">Great app for preparing for exams. Highly recommended!</p>
-        <div class="review-meta">
-          <div class="review-avatar">B</div>
-          <div class="review-meta-text"><strong>Bilal Ahmed</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">B</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
-      <!-- REVIEW 3 -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">Excellent app for exam preparation. Very useful and well-structured content.</p>
-        <div class="review-meta">
-          <div class="review-avatar">J</div>
-          <div class="review-meta-text"><strong>Jawad Khan</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">C</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
-      <!-- REVIEW 4 -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">This app is very helpful for students.</p>
-        <div class="review-meta">
-          <div class="review-avatar">Z</div>
-          <div class="review-meta-text"><strong>Zainab Khan</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">D</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
-      <!-- REVIEW 5 -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">Testprep Pakistan is an excellent app for exam preparation.</p>
-        <div class="review-meta">
-          <div class="review-avatar">A</div>
-          <div class="review-meta-text"><strong>Ahmed Hassan</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">E</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
-      <!-- REVIEW 6 -->
       <a class="review-card reveal" href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan&hl=en#reviews" target="_blank" rel="noopener">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">Thank you so much TestPrep Pakistan for this amazing app!</p>
-        <div class="review-meta">
-          <div class="review-avatar">F</div>
-          <div class="review-meta-text"><strong>Faisal Ali</strong><span>Google Play Review</span></div>
-        </div>
+        <p class="review-text">[Paste a real student review from your Google Play listing here.]</p>
+        <div class="review-meta"><div class="review-avatar">F</div><div class="review-meta-text"><strong>[Student Name]</strong><span>Google Play Review</span></div></div>
         <span class="review-play-badge">↗ View on Play Store</span>
       </a>
-
     </div>
-    <p class="reviews-note">
-      Add up to 10 real reviews from your <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank">Google Play listing</a> — each card links directly to your Play Store page.
-    </p>
+    <p class="reviews-note">Add up to 10 real reviews from your <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank">Google Play listing</a> — each card links directly to your Play Store page.</p>
   </div>
 </section>
 
@@ -509,7 +461,7 @@
       </a>
       <a class="social-pill" href="https://whatsapp.com/channel/0029Vb8XzFxGE56jsPB5w01H" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-        WhatsApp Channel
+        WhatsApp
       </a>
       <a class="social-pill" href="https://www.facebook.com/profile.php?id=61590947344378" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -521,7 +473,7 @@
       </a>
     </div>
     <div class="contact-email">
-      <p style="color:rgba(255,255,255,.5);font-size:14px;margin-bottom:8px;">Email</p>
+      <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:6px;">Email</p>
       <a href="mailto:TestPrepPakistan@gmail.com">TestPrepPakistan@gmail.com</a>
     </div>
   </div>
@@ -534,7 +486,7 @@
       <div class="footer-brand">
         <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
         <strong>TestPrep Pakistan</strong>
-        <p>Pakistan's most organized exam prep platform. Prepare smarter for LAT, Law GAT, MDCAT, Nursing &amp; Board Exams.</p>
+        <p>Pakistan's most organized exam prep platform for LAT, Law GAT, MDCAT, Nursing &amp; Board Exams.</p>
         <div class="footer-powered">
           <img src="assets/logo-velacore.png" alt="VelaCore">
           <span>Powered by <strong>VelaCore</strong></span>
@@ -571,16 +523,14 @@
 </footer>
 
 <script>
-  // Header scroll
   const hdr=document.getElementById('siteHeader');
   window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
-  // Mobile nav
-  document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
-  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-  // Scroll reveal
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  const toggle=document.getElementById('navToggle');
+  const links=document.getElementById('navLinks');
+  toggle.addEventListener('click',()=>links.classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  // Year
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>

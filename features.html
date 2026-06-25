@@ -11,37 +11,85 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-  .features-main{padding:88px 0;}
-  .feat-big-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:40px;transition:box-shadow .25s;}
+  /* ── FEATURE BIG CARDS ── */
+  .features-main{padding:80px 0;}
+  .feat-big-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+    padding:48px;
+    background:#fff;
+    border:1.5px solid var(--border);
+    border-radius:var(--radius-lg);
+    margin-bottom:32px;
+    transition:box-shadow .25s;
+  }
   .feat-big-card:hover{box-shadow:var(--shadow-md);}
-  .feat-big-card:nth-child(even){direction:rtl;}
-  .feat-big-card:nth-child(even)>*{direction:ltr;}
-  .feat-big-icon-wrap{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;max-width:300px;border-radius:28px;background:linear-gradient(135deg,var(--mist-100),var(--mist-200));font-size:80px;margin:0 auto;}
+
+  /* Alternate: image on left, text on right — using grid-column order */
+  .feat-big-card.alt .feat-text{order:2;}
+  .feat-big-card.alt .feat-media{order:1;}
+
   .feat-big-card .eyebrow{margin-bottom:10px;}
-  .feat-big-card h2{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--navy-900);margin-bottom:16px;}
-  .feat-big-card p{font-size:15.5px;color:var(--slate-600);line-height:1.75;margin-bottom:14px;}
-  .feat-bullets{list-style:none;margin-top:16px;}
-  .feat-bullets li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--slate-600);margin-bottom:10px;}
+  .feat-big-card h2{font-family:'Sora',sans-serif;font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--navy-900);margin-bottom:14px;}
+  .feat-big-card.dark h2{color:#fff;}
+  .feat-big-card p{font-size:15px;color:var(--slate-600);line-height:1.75;margin-bottom:12px;}
+  .feat-big-card.dark p{color:rgba(255,255,255,.65);}
+  .feat-bullets{list-style:none;margin-top:14px;}
+  .feat-bullets li{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--slate-600);margin-bottom:9px;line-height:1.5;}
   .feat-bullets li::before{content:'✓';color:var(--emerald-600);font-weight:700;flex-shrink:0;margin-top:1px;}
+  .feat-big-card.dark .feat-bullets li{color:rgba(255,255,255,.65);}
+  .feat-big-card.dark .feat-bullets li::before{color:var(--emerald-400);}
 
-  /* SCREENSHOT BESIDE FEATURE */
-  .feat-screen-wrap{display:flex;justify-content:center;}
-  .feat-screen-wrap img{width:200px;border-radius:24px;box-shadow:0 20px 48px rgba(10,27,64,.18);}
+  /* Media side */
+  .feat-media{display:flex;justify-content:center;align-items:center;}
+  .feat-big-icon{font-size:72px;width:200px;height:200px;border-radius:28px;background:linear-gradient(135deg,var(--mist-100),var(--mist-200));display:flex;align-items:center;justify-content:center;}
+  .feat-screen img{width:180px;border-radius:22px;box-shadow:0 18px 48px rgba(10,27,64,.18);}
 
-  /* WHY SECTION */
-  .why-section{background:var(--mist-50);padding:88px 0;}
-  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-  .why-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;gap:16px;align-items:flex-start;transition:all .2s;}
+  /* Dark card variant */
+  .feat-big-card.dark{background:var(--navy-900);border-color:var(--navy-700);}
+  .feat-big-card.dark .eyebrow{color:var(--emerald-400);}
+
+  /* Tablet */
+  @media(max-width:900px){
+    .features-main{padding:60px 0;}
+    .feat-big-card{gap:32px;padding:32px;}
+    .feat-big-icon{width:160px;height:160px;font-size:56px;}
+    .feat-screen img{width:150px;}
+  }
+
+  /* Mobile — stack to single column, text always on top */
+  @media(max-width:680px){
+    .feat-big-card{
+      grid-template-columns:1fr;
+      padding:24px 20px;
+      gap:20px;
+    }
+    /* Always: text first (top), media second (bottom) */
+    .feat-big-card .feat-text{order:1 !important;}
+    .feat-big-card .feat-media{order:2 !important;}
+    .feat-big-icon{width:120px;height:120px;font-size:44px;margin:0 auto;}
+    .feat-screen img{width:130px;}
+    .feat-big-card h2{font-size:20px;}
+  }
+  @media(max-width:400px){
+    .feat-big-card{padding:20px 16px;}
+    .feat-big-icon{width:100px;height:100px;font-size:36px;}
+  }
+
+  /* ── WHY SECTION ── */
+  .why-section{background:var(--mist-50);padding:80px 0;}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .why-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:flex;gap:14px;align-items:flex-start;transition:all .2s;}
   .why-card:hover{border-color:var(--emerald-400);box-shadow:var(--shadow-sm);}
-  .why-check{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-600),var(--emerald-500));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;}
-  .why-card h4{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--navy-900);margin-bottom:6px;}
-  .why-card p{font-size:14px;color:var(--slate-500);line-height:1.6;}
-
-  @media(max-width:860px){
-    .feat-big-card{grid-template-columns:1fr;padding:28px;direction:ltr;}
-    .feat-big-card:nth-child(even){direction:ltr;}
-    .feat-big-icon-wrap{max-width:160px;font-size:56px;}
-    .why-grid{grid-template-columns:1fr;}
+  .why-check{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-600),var(--emerald-500));display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;flex-shrink:0;}
+  .why-card h4{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--navy-900);margin-bottom:5px;}
+  .why-card p{font-size:13.5px;color:var(--slate-500);line-height:1.6;}
+  @media(max-width:600px){
+    .why-section{padding:52px 0;}
+    .why-grid{grid-template-columns:1fr;gap:12px;}
+    .why-card{padding:18px;}
   }
   </style>
 </head>
@@ -74,25 +122,24 @@
   </div>
 </header>
 
-<!-- ═══ PAGE HERO ═══ -->
 <div class="page-hero">
   <div class="container">
     <p class="eyebrow">App Features</p>
     <h1>Six Tools.<br><span class="accent">One Mission.</span></h1>
-    <p>Every feature in TestPrep Pakistan is designed with one goal: making your exam preparation faster, smarter, and more effective.</p>
+    <p>Every feature designed to make your exam preparation faster, smarter, and more effective.</p>
   </div>
 </div>
 
-<!-- ═══ FEATURE DEEP DIVES ═══ -->
 <section class="features-main">
   <div class="container">
 
+    <!-- 1: Smart Notes -->
     <div class="feat-big-card reveal">
-      <div>
+      <div class="feat-text">
         <p class="eyebrow">Feature 01</p>
         <h2>📚 Smart Notes</h2>
-        <p>Forget scattered textbooks and messy handwritten notes. TestPrep Pakistan organizes all your study material into clean, topic-wise Smart Notes that are easy to read, quick to navigate, and built for revision.</p>
-        <p>Whether you're studying for LAT, MDCAT, or a Board Exam, Smart Notes give you the core concepts you need — nothing more, nothing less.</p>
+        <p>Forget scattered textbooks and messy handwritten notes. Smart Notes organize all your study material into clean, topic-wise chapters that are easy to read and built for quick revision.</p>
+        <p>Whether you're studying for LAT, MDCAT, or a Board Exam, Smart Notes give you the core concepts — nothing more, nothing less.</p>
         <ul class="feat-bullets">
           <li>Organized by exam, subject, and topic</li>
           <li>Clear, concise language — no filler content</li>
@@ -100,15 +147,17 @@
           <li>Covers all major exam syllabi</li>
         </ul>
       </div>
-      <div class="feat-big-icon-wrap">📚</div>
+      <div class="feat-media">
+        <div class="feat-big-icon">📚</div>
+      </div>
     </div>
 
-    <div class="feat-big-card reveal">
-      <div>
+    <!-- 2: MCQs (alt — image left, text right) -->
+    <div class="feat-big-card alt reveal">
+      <div class="feat-text">
         <p class="eyebrow">Feature 02</p>
         <h2>📝 Topic-wise MCQs</h2>
-        <p>Practice makes perfect — but only if you're practicing the right things. Our MCQ bank is organized topic-by-topic so you can target your weak areas instead of doing random questions that waste your time.</p>
-        <p>Each question comes with an explanation so you understand why the correct answer is right, not just that it is.</p>
+        <p>Practice makes perfect — but only if you're practicing the right things. Our MCQ bank is sorted topic-by-topic so you can target weak areas instead of doing random questions that waste your time.</p>
         <ul class="feat-bullets">
           <li>Thousands of MCQs sorted by topic</li>
           <li>Explanations for every answer</li>
@@ -116,16 +165,17 @@
           <li>Covers all subjects for every exam track</li>
         </ul>
       </div>
-      <div class="feat-screen-wrap">
-        <img src="assets/screenshot-home.webp" alt="Topic-wise MCQs">
+      <div class="feat-media">
+        <div class="feat-screen"><img src="assets/screenshot-home.webp" alt="Topic-wise MCQs"></div>
       </div>
     </div>
 
+    <!-- 3: Mock Tests -->
     <div class="feat-big-card reveal">
-      <div>
+      <div class="feat-text">
         <p class="eyebrow">Feature 03</p>
         <h2>🎯 Mock Tests</h2>
-        <p>The best way to prepare for an exam is to practice under real exam conditions. TestPrep Pakistan's Mock Tests are timed, full-length tests that simulate what the actual exam feels like — so exam day holds no surprises.</p>
+        <p>The best way to prepare for an exam is to practice under real conditions. Mock Tests are timed, full-length tests that simulate what the actual exam feels like — so exam day holds no surprises.</p>
         <ul class="feat-bullets">
           <li>Full-length timed exams</li>
           <li>Automatic scoring and results</li>
@@ -133,14 +183,17 @@
           <li>Review your answers after submission</li>
         </ul>
       </div>
-      <div class="feat-big-icon-wrap">🎯</div>
+      <div class="feat-media">
+        <div class="feat-big-icon">🎯</div>
+      </div>
     </div>
 
-    <div class="feat-big-card reveal">
-      <div>
+    <!-- 4: Analytics (alt) -->
+    <div class="feat-big-card alt reveal">
+      <div class="feat-text">
         <p class="eyebrow">Feature 04</p>
         <h2>📊 Performance Analytics</h2>
-        <p>You can't improve what you don't measure. Performance Analytics gives you a detailed breakdown of how you're doing — which subjects are strong, which ones need work, and how your scores are trending over time.</p>
+        <p>You can't improve what you don't measure. Performance Analytics gives you a detailed breakdown — which subjects are strong, which need work, and how your scores are trending over time.</p>
         <ul class="feat-bullets">
           <li>Visual score charts and trend lines</li>
           <li>Subject-wise performance breakdown</li>
@@ -148,16 +201,17 @@
           <li>Track improvement over time</li>
         </ul>
       </div>
-      <div class="feat-screen-wrap">
-        <img src="assets/screenshot-analytics.webp" alt="Performance Analytics">
+      <div class="feat-media">
+        <div class="feat-screen"><img src="assets/screenshot-analytics.webp" alt="Performance Analytics"></div>
       </div>
     </div>
 
+    <!-- 5: Bookmarks -->
     <div class="feat-big-card reveal">
-      <div>
+      <div class="feat-text">
         <p class="eyebrow">Feature 05</p>
         <h2>🔖 Bookmark Questions</h2>
-        <p>Came across a question you want to revisit? Just bookmark it. Every bookmarked question is saved in one place so you can build your own personal revision list as you go — no separate notebook required.</p>
+        <p>Came across a question you want to revisit? Just bookmark it. Every bookmarked question is saved in one place — your personal revision list that builds as you study.</p>
         <ul class="feat-bullets">
           <li>Save questions with a single tap</li>
           <li>Access all bookmarks in one screen</li>
@@ -165,13 +219,14 @@
           <li>Synced with your account</li>
         </ul>
       </div>
-      <div class="feat-screen-wrap">
-        <img src="assets/screenshot-bookmarks.webp" alt="Bookmarks">
+      <div class="feat-media">
+        <div class="feat-screen"><img src="assets/screenshot-bookmarks.webp" alt="Bookmarks"></div>
       </div>
     </div>
 
-    <div class="feat-big-card reveal">
-      <div>
+    <!-- 6: Test History (alt) -->
+    <div class="feat-big-card alt reveal">
+      <div class="feat-text">
         <p class="eyebrow">Feature 06</p>
         <h2>📈 Test History</h2>
         <p>Every test you've ever taken is stored in your Test History. Look back at old attempts, see how your scores have changed, and use your history to plan what to focus on next.</p>
@@ -182,25 +237,25 @@
           <li>Review past answers from history</li>
         </ul>
       </div>
-      <div class="feat-screen-wrap">
-        <img src="assets/screenshot-history.webp" alt="Test History">
+      <div class="feat-media">
+        <div class="feat-screen"><img src="assets/screenshot-history.webp" alt="Test History"></div>
       </div>
     </div>
 
-    <!-- BONUS: Light & Dark Mode -->
-    <div class="feat-big-card reveal" style="background:var(--navy-900);border-color:var(--navy-700);">
-      <div>
-        <p class="eyebrow" style="color:var(--emerald-400);">Bonus Feature</p>
-        <h2 style="color:#fff;">🌙 Light &amp; Dark Mode</h2>
-        <p style="color:rgba(255,255,255,.65);">Study at any time of day or night with full Light and Dark Mode support. Your eyes will thank you during those late-night study sessions before exam day.</p>
-        <ul class="feat-bullets" style="color:rgba(255,255,255,.65);">
+    <!-- Bonus: Dark Mode -->
+    <div class="feat-big-card dark reveal">
+      <div class="feat-text">
+        <p class="eyebrow">Bonus Feature</p>
+        <h2>🌙 Light &amp; Dark Mode</h2>
+        <p>Study at any time of day or night with full Light and Dark Mode support. Your eyes will thank you during those late-night study sessions before exam day.</p>
+        <ul class="feat-bullets">
           <li>Switch between modes anytime</li>
           <li>True dark theme — easy on the eyes</li>
           <li>Your preference is remembered</li>
         </ul>
       </div>
-      <div class="feat-screen-wrap">
-        <img src="assets/screenshot-theme.webp" alt="Light & Dark Mode">
+      <div class="feat-media">
+        <div class="feat-screen"><img src="assets/screenshot-theme.webp" alt="Light & Dark Mode"></div>
       </div>
     </div>
 
@@ -215,29 +270,17 @@
       <h2>Built Different. Built for You.</h2>
     </div>
     <div class="why-grid stagger">
-      <div class="why-card reveal">
-        <div class="why-check">🎓</div>
-        <div><h4>Student-Focused Design</h4><p>Every feature is designed around how students actually study — not how textbooks think they should.</p></div>
-      </div>
-      <div class="why-card reveal">
-        <div class="why-check">📂</div>
-        <div><h4>Fully Organized</h4><p>No more scattered material. Everything sorted by exam, subject, and topic — exactly where you expect it.</p></div>
-      </div>
-      <div class="why-card reveal">
-        <div class="why-check">💯</div>
-        <div><h4>Practice-Based Learning</h4><p>MCQs, mock tests, and bookmarks built into every study session to reinforce what you learn.</p></div>
-      </div>
-      <div class="why-card reveal">
-        <div class="why-check">📱</div>
-        <div><h4>Modern & Fast</h4><p>Clean UI, fast performance, offline access, and full Light/Dark mode support on all Android devices.</p></div>
-      </div>
+      <div class="why-card reveal"><div class="why-check">🎓</div><div><h4>Student-Focused Design</h4><p>Every feature is designed around how students actually study — not how textbooks think they should.</p></div></div>
+      <div class="why-card reveal"><div class="why-check">📂</div><div><h4>Fully Organized</h4><p>No more scattered material. Everything sorted by exam, subject, and topic — exactly where you expect it.</p></div></div>
+      <div class="why-card reveal"><div class="why-check">💯</div><div><h4>Practice-Based Learning</h4><p>MCQs, mock tests, and bookmarks built into every study session to reinforce what you learn.</p></div></div>
+      <div class="why-card reveal"><div class="why-check">📱</div><div><h4>Modern &amp; Fast</h4><p>Clean UI, fast performance, offline access, and full Light/Dark mode on all Android devices.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- ═══ DOWNLOAD BANNER ═══ -->
 <section class="cta-banner bubble-field">
-  <div class="container" style="position:relative;z-index:1;">
+  <div class="container">
     <h2>All Six Features. Completely Free.</h2>
     <p>Download TestPrep Pakistan on Google Play and start your smarter study journey today.</p>
     <a href="https://play.google.com/store/apps/details?id=com.jbdigitallab.testprep_pakistan" target="_blank" rel="noopener" class="btn-white">
@@ -255,10 +298,7 @@
         <img src="assets/logo-testprep.png" alt="TestPrep Pakistan">
         <strong>TestPrep Pakistan</strong>
         <p>Pakistan's most organized exam prep platform.</p>
-        <div class="footer-powered">
-          <img src="assets/logo-velacore.png" alt="VelaCore">
-          <span>Powered by <strong>VelaCore</strong></span>
-        </div>
+        <div class="footer-powered"><img src="assets/logo-velacore.png" alt="VelaCore"><span>Powered by <strong>VelaCore</strong></span></div>
       </div>
       <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="exams.html">Exam Categories</a><a href="features.html">App Features</a><a href="about.html">About</a></div>
       <div class="footer-col"><h4>Connect</h4><a href="https://www.tiktok.com/@testprep.pakistan?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">TikTok</a><a href="https://whatsapp.com/channel/0029Vb8XzFxGE56jsPB5w01H" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/profile.php?id=61590947344378" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/testprep_pakistan?igsh=MTB4MmVscGdrbXF5cg==" target="_blank" rel="noopener">Instagram</a></div>
@@ -276,7 +316,7 @@
   window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
   document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
   document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
