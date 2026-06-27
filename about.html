@@ -192,6 +192,42 @@
   }
 }
   </script>
+  <style>
+  .founder-section{padding:80px 0;}
+  .founder-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start;}
+  .founder-photo-wrap{position:relative;}
+  .founder-photo-wrap img{width:100%;max-width:340px;border-radius:24px;box-shadow:var(--shadow-lg);display:block;}
+  .founder-photo-wrap::after{content:'';position:absolute;inset:-10px;border-radius:30px;border:2px solid var(--emerald-500);z-index:-1;opacity:.4;}
+  .founder-badge{display:inline-flex;align-items:center;gap:8px;background:var(--emerald-600);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:18px;}
+  .founder-name{font-family:'Sora',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:800;color:var(--navy-900);line-height:1.1;margin-bottom:6px;}
+  .founder-title{font-size:15px;color:var(--emerald-600);font-weight:600;margin-bottom:24px;line-height:1.5;}
+  .founder-bio p{font-size:15.5px;color:var(--slate-600);line-height:1.75;margin-bottom:16px;}
+  .founder-tags{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0;}
+  .f-tag{display:inline-flex;align-items:center;gap:6px;background:var(--mist-100);border:1px solid var(--border);border-radius:50px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--navy-800);}
+  .founder-quote{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));border-radius:var(--radius-lg);padding:28px 30px;margin-top:28px;position:relative;overflow:hidden;}
+  .founder-quote::before{content:'C';position:absolute;top:-16px;left:14px;font-size:100px;font-family:'Sora',sans-serif;font-weight:800;color:rgba(255,255,255,.05);line-height:1;}
+  .founder-quote p{font-family:'Sora',sans-serif;font-size:clamp(15px,2vw,17px);font-weight:600;color:#fff;line-height:1.6;position:relative;z-index:1;}
+  .founder-quote cite{display:block;margin-top:10px;font-size:13px;color:var(--emerald-400);font-style:normal;font-weight:600;position:relative;z-index:1;}
+  @media(max-width:860px){.founder-section{padding:60px 0;}.founder-grid{grid-template-columns:1fr;gap:36px;}.founder-photo-wrap{display:flex;justify-content:center;}.founder-photo-wrap img{max-width:260px;}.founder-photo-wrap::after{display:none;}}
+  @media(max-width:480px){.founder-section{padding:48px 0;}.founder-photo-wrap img{max-width:220px;}.founder-quote{padding:22px 20px;}.f-tag{font-size:12px;padding:5px 11px;}}
+
+  .velacore-section{background:var(--navy-950);padding:80px 0;}
+  .velacore-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .velacore-logo-wrap{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+  .velacore-logo-wrap img{width:50px;height:50px;flex-shrink:0;}
+  .velacore-logo-text strong{display:block;font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff;line-height:1.1;}
+  .velacore-logo-text span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--gold-400);letter-spacing:.1em;text-transform:uppercase;}
+  .velacore-section p{font-size:15px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:14px;}
+  .stats-row{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;}
+  .stat-item strong{display:block;font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--emerald-400);}
+  .stat-item span{font-size:12px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;}
+  .jblab-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:16px;}
+  .jblab-card:last-child{margin-bottom:0;}
+  .jblab-card h4{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:7px;}
+  .jblab-card p{font-size:13.5px;color:rgba(255,255,255,.5);margin:0;line-height:1.6;}
+  @media(max-width:860px){.velacore-section{padding:60px 0;}.velacore-grid{grid-template-columns:1fr;gap:36px;}}
+  @media(max-width:480px){.velacore-section{padding:48px 0;}.stats-row{gap:20px;}.stat-item strong{font-size:24px;}.jblab-card{padding:18px 16px;}}
+  </style>
 </head>
 <body>
 
