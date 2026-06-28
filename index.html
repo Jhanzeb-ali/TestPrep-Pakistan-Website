@@ -440,7 +440,7 @@
   </div>
 </section>
 
-<!-- ═══ SCREENSHOTS ═══ -->
+<!-- ═══ SCREENSHOTS (Auto-Scroll Marquee) ═══ -->
 <section class="shots-section">
   <div class="container">
     <div class="section-head">
@@ -449,14 +449,18 @@
       <p>A clean, modern UI designed for serious students.</p>
     </div>
   </div>
-  <div class="shots-rail">
-    <div class="shot-item"><img src="assets/screenshot-home.webp" alt="Home Dashboard"><p class="shot-caption">Home Dashboard</p></div>
-    <div class="shot-item"><img src="assets/screenshot-analytics.webp" alt="Analytics"><p class="shot-caption">Performance Analytics</p></div>
-    <div class="shot-item"><img src="assets/screenshot-bookmarks.webp" alt="Bookmarks"><p class="shot-caption">Bookmarks</p></div>
-    <div class="shot-item"><img src="assets/screenshot-history.webp" alt="Test History"><p class="shot-caption">Test History</p></div>
-    <div class="shot-item"><img src="assets/screenshot-theme.webp" alt="Light & Dark Mode"><p class="shot-caption">Light &amp; Dark Mode</p></div>
-    <div class="shot-item"><img src="assets/screenshot-insights.webp" alt="Insights"><p class="shot-caption">Smart Insights</p></div>
-    <div class="shot-item"><img src="assets/screenshot-homedark.webp" alt="Dark Home"><p class="shot-caption">Dark Mode Home</p></div>
+  <!-- Marquee: items are duplicated in JS for seamless infinite scroll -->
+  <div class="shots-marquee">
+    <div class="shots-track" id="shotsTrack">
+      <div class="shot-item"><img src="assets/screenshot-home.webp" alt="Home Dashboard"><p class="shot-caption">Home Dashboard</p></div>
+      <div class="shot-item"><img src="assets/screenshot-analytics.webp" alt="Analytics"><p class="shot-caption">Performance Analytics</p></div>
+      <div class="shot-item"><img src="assets/screenshot-bookmarks.webp" alt="Bookmarks"><p class="shot-caption">Bookmarks</p></div>
+      <div class="shot-item"><img src="assets/screenshot-history.webp" alt="Test History"><p class="shot-caption">Test History</p></div>
+      <div class="shot-item"><img src="assets/screenshot-theme.webp" alt="Light &amp; Dark Mode"><p class="shot-caption">Light &amp; Dark Mode</p></div>
+      <div class="shot-item"><img src="assets/screenshot-insights.webp" alt="Smart Insights"><p class="shot-caption">Smart Insights</p></div>
+      <div class="shot-item"><img src="assets/screenshot-homedark.webp" alt="Dark Home"><p class="shot-caption">Dark Mode Home</p></div>
+      <div class="shot-item"><img src="assets/screenshot-splash.webp" alt="Splash Screen"><p class="shot-caption">Start Journey</p></div>
+    </div>
   </div>
 </section>
 
@@ -598,16 +602,16 @@
   </div>
 </footer>
 
+<script src="nav.js"></script>
 <script>
-  const hdr=document.getElementById('siteHeader');
-  window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
-  const toggle=document.getElementById('navToggle');
-  const links=document.getElementById('navLinks');
-  toggle.addEventListener('click',()=>links.classList.toggle('open'));
-  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  document.getElementById('yr').textContent=new Date().getFullYear();
+  /* ── Duplicate shots for seamless infinite marquee ── */
+  (function(){
+    var track = document.getElementById('shotsTrack');
+    if(!track) return;
+    var clone = track.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    track.parentNode.appendChild(clone);
+  })();
 </script>
 </body>
 </html>

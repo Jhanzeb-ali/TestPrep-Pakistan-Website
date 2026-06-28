@@ -372,14 +372,6 @@
   </div>
 </footer>
 
-<script>
-  const hdr=document.getElementById('siteHeader');
-  window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>40));
-  document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
-  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  document.getElementById('yr').textContent=new Date().getFullYear();
-</script>
+<script src="nav.js"></script>
 </body>
 </html>
