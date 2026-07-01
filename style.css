@@ -105,11 +105,14 @@ header.scrolled .nav-toggle span{background:var(--navy-900);}
 .nav-close-btn{display:none;}
 
 /* ── NAV BACKDROP ── */
+/* z-index MUST be below header (900) so backdrop never blocks nav drawer.
+   Header creates its own stacking context — backdrop at 850 dims page
+   content but never overlaps anything inside the header's stacking context. */
 .nav-backdrop{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,.6);
-  z-index:998;
+  z-index:850;
   opacity:0;
   pointer-events:none;
   transition:opacity .32s ease;
@@ -126,27 +129,21 @@ header.scrolled .nav-toggle span{background:var(--navy-900);}
     right:0;
     width:min(288px,82vw);
     height:100vh;
-    height:100dvh;                  /* dynamic viewport on mobile */
+    height:100dvh;
     background:var(--navy-900);
     flex-direction:column;
     align-items:stretch;
     padding:0;
     gap:0;
     z-index:999;
-    /* Start off-screen to the right */
     transform:translateX(110%);
-    /* Transition both transform + visibility */
-    transition:transform .34s cubic-bezier(.4,0,.2,1), visibility .34s;
-    visibility:hidden;
-    pointer-events:none;
+    transition:transform .34s cubic-bezier(.4,0,.2,1);
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
     box-shadow:-6px 0 48px rgba(0,0,0,.45);
   }
   .nav-links.open{
     transform:translateX(0);
-    visibility:visible;
-    pointer-events:auto;
   }
 
   /* Drawer header row — logo + close btn */
